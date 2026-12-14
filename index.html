@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1362da">
+<title>駅読みダッシュ！｜星陽ワールド</title>
+<meta name="description" content="星陽ワールドの駅名をひらがなで答える、全10問の疾走駅名クイズ。7つのモードで全問正解に挑戦！">
+<link rel="preload" href="./dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="trophy" viewBox="0 0 20 20"><path fill="#ffc023" stroke="currentColor" stroke-width="1.6" d="M5 3H1v5l2 2h3m9-7h4v5l-2 2h-3M5 2h10v7l-2 3-2 1v2h3v3H6v-3h3v-2l-2-1-2-3Z"/><path stroke="#fff9c4" stroke-width="2" d="M8 4v5"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M9 1h6l.7 3 2 .9 2.8-1.2 2.4 4.6-2.3 2v3.4l2.3 2-2.4 4.6-2.8-1.2-2 .9-.7 3H9l-.7-3-2-.9-2.8 1.2-2.4-4.6 2.3-2v-3.4l-2.3-2 2.4-4.6 2.8 1.2 2-.9ZM12 7.6a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 1 0 0-8.8"/></symbol>
+<symbol id="help" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9"/><path fill="none" stroke="#fff" stroke-width="2.3" d="M7 8a3 3 0 1 1 4 2.3l-1 1v1.1M10 14v2"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M1 8h5l6-5v18l-6-5H1Z"/><path class="waves" stroke="currentColor" fill="none" stroke-width="2.3" d="M15 8q4 4 0 8M18 4q8 8 0 16"/><path class="mute" stroke="currentColor" stroke-width="2.5" d="m15 8 7 8m0-8-7 8"/></symbol>
+<symbol id="arrow" viewBox="0 0 16 20"><path d="M2 0h4v3h3v3h3v3h3v2h-3v3H9v3H6v3H2v-5h3v-3h3V8H5V5H2Z"/></symbol>
+<symbol id="star" viewBox="0 0 26 32"><path fill="#ffe64e" stroke="#102755" stroke-width="2" d="M13 1 16 12 25 16 16 19 13 31 10 19 1 16 10 12Z"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 6h12V2l7 6-7 6v-4H3ZM21 18H9v4l-7-6 7-6v4h12Z"/></symbol>
+</svg>
+<canvas aria-hidden="true"></canvas>
+<main id="home">
+  <nav>
+    <button id="records" class="small"><svg><use href="#trophy"/></svg><span>記録</span></button>
+    <button id="volume" class="small" aria-label="サウンド"><svg><use href="#sound"/></svg></button>
+    <button id="guide" class="small"><svg><use href="#help"/></svg>遊び方</button>
+    <button id="settings" class="small" aria-label="設定"><svg><use href="#gear"/></svg><span>設定</span></button>
+  </nav>
+  <div class="menu">
+    <div class="brand">
+      <div class="brandTop"><i></i><span>星陽ワールド</span><i></i></div>
+      <h1 aria-label="駅読みダッシュ！"><span data-text="駅読み">駅読み</span><span data-text="ダッシュ！">ダッシュ！</span></h1>
+      <svg class="star s1"><use href="#star"/></svg><svg class="star s2"><use href="#star"/></svg>
+      <div class="english" lang="en">EKIYOMI DASH</div>
+    </div>
+    <div class="controls">
+      <section class="panel mode">
+        <div class="tag">モード選択</div>
+        <div class="pick">
+          <button id="prev" aria-label="前のモード"><svg><use href="#arrow"/></svg></button>
+          <button id="mode" aria-label="モード一覧" aria-live="polite"></button>
+          <button id="next" aria-label="次のモード"><svg><use href="#arrow"/></svg></button>
+        </div>
+        <div id="route"></div>
+      </section>
+      <button class="primary" id="start" disabled>スタート<svg><use href="#arrow"/><use href="#arrow" x="10"/></svg></button>
+      <div id="loading" role="status">駅データを読込中…</div>
+    </div>
+  </div>
+</main>
+<main id="play" hidden>
+  <header>
+    <div class="status panel"><div id="round"></div><b id="progress"></b><span id="steps"></span></div>
+    <button id="pause" class="small" aria-label="一時停止"><svg viewBox="0 0 20 20"><path d="M3 2h5v16H3zm9 0h5v16h-5z"/></svg></button>
+  </header>
+  <div id="timer"><div><div id="bar"></div></div><strong id="seconds"></strong></div>
+  <section id="question"><div id="sign"><div id="station" aria-live="polite"></div><div id="stripe"></div></div></section>
+  <div id="toast" role="status"></div>
+  <form id="form" autocomplete="off">
+    <div class="inputrow panel">
+      <input id="answer" lang="ja" aria-label="駅名の読み" placeholder="ひらがなで入力" enterkeyhint="go" autocorrect="off" spellcheck="false" maxlength="80">
+      <button id="submit" class="primary">回答</button>
+    </div>
+    <button id="replace" type="button"><svg><use href="#swap"/></svg><span></span></button>
+  </form>
+</main>
+<dialog class="panel" id="modal" aria-labelledby="heading">
+  <div class="heading"><h2 id="heading"></h2><button aria-label="閉じる" id="close">×</button></div>
+  <div id="content"></div>
+</dialog>
+<script type="module" src="./app.js"></script>
+</body></html>
